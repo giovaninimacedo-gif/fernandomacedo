@@ -594,6 +594,8 @@
     $("r-whatsapp").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
     ULTIMO = { r: r, nome: nome, money: money, pd: pd, ordem: ordem, nv: nv };
     mostrar("result");
+    preCarregar();
+    try { history.replaceState(null, "", linkResultado()); } catch (e) {}
   }
 
   // PDF gerado no próprio navegador (jsPDF). O window.print() não funciona
@@ -677,30 +679,90 @@
     doc.text(limpar("Conversa de 30 minutos, sem custo. WhatsApp (17) 99626-3826 - fernandomacedoconsultoria.com.br"), M + 5, y + 15);
     return doc;
   }
+  // O jsPDF já fica carregado quando o resultado aparece: assim o PDF é
+  // gerado no mesmo toque e o celular não bloqueia o download.
+  var JSPDF = null;
+  function preCarregar() { carregarJsPDF().then(function (j) { JSPDF = j; }).catch(function () {}); }
+
+  // Resultado no endereço (só respostas e primeiro nome), para reabrir a
+  // página no navegador do celular quando o do Instagram/Linktree não baixa.
+  function codigoResultado() {
+    return PERGUNTAS.map(function (p) { return respostas[p.id].toString(36); }).join("");
+  }
+  function linkResultado() {
+    var q = new URLSearchParams();
+    if (origemParam) q.set("origem", origemParam);
+    q.set("r", codigoResultado());
+    q.set("n", ULTIMO.nome.split(" ")[0]);
+    return location.origin + location.pathname + "?" + q.toString();
+  }
+  function abrirFora(url) {
+    if (/Android/i.test(navigator.userAgent)) {
+      location.href = "intent://" + url.replace(/^https?:\/\//, "") + "#Intent;scheme=https;end";
+    } else {
+      location.href = "x-safari-" + url;
+    }
+  }
+
   function baixarPDF() {
     var btn = $("print"), aviso = $("print-aviso");
     if (!ULTIMO) return;
-    btn.disabled = true; btn.textContent = "gerando o PDF…";
-    carregarJsPDF().then(function (jsPDF) {
-      var doc = gerarPDF(jsPDF);
-      var nomeArq = "diagnostico-" + ULTIMO.nome.split(" ")[0].toLowerCase().normalize("NFD").replace(/[^a-z]/g, "") + ".pdf";
-      var ua = navigator.userAgent;
-      var inApp = /Instagram|FBAN|FBAV|LinkedInApp|Line\/|Twitter|TikTok/i.test(ua);
-      var ios = /iPhone|iPad|iPod/i.test(ua);
-      if (inApp || ios) {
-        // Navegadores de apps e o iPhone abrem o PDF numa aba; dali dá para salvar ou compartilhar.
-        var url = doc.output("bloburl");
-        var w = window.open(url, "_blank");
-        if (!w) location.href = url;
-        aviso.textContent = inApp ? "Se o PDF não abrir, toque em ⋯ no canto da tela e escolha \"Abrir no navegador\"." : "O PDF abriu em outra aba: toque em compartilhar para salvar.";
-      } else {
-        doc.save(nomeArq);
-        aviso.textContent = "PDF baixado: " + nomeArq;
-      }
-    }).catch(function () {
-      aviso.textContent = "Não consegui gerar o PDF agora. Tente de novo em alguns segundos.";
-    }).then(function () { btn.disabled = false; btn.textContent = "baixar em PDF"; });
+    var ua = navigator.userAgent;
+    var inApp = /Instagram|FBAN|FBAV|FB_IAB|LinkedInApp|Line\/|Twitter|TikTok|Linktree|; wv\)/i.test(ua);
+    if (inApp) {
+      // Navegador de dentro do app não salva arquivo: reabre no Chrome/Safari.
+      aviso.textContent = "Abrindo no navegador do celular para baixar. Se não abrir, toque em ⋯ no canto da tela e escolha \"Abrir no navegador\".";
+      abrirFora(linkResultado());
+      return;
+    }
+    if (!JSPDF) {
+      btn.disabled = true; btn.textContent = "preparando o PDF…";
+      carregarJsPDF().then(function (j) {
+        JSPDF = j; btn.disabled = false; btn.textContent = "baixar em PDF";
+        aviso.textContent = "PDF pronto: toque de novo em \"baixar em PDF\".";
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = "baixar em PDF";
+        aviso.textContent = "Não consegui gerar o PDF agora. Confira a internet e tente de novo.";
+      });
+      return;
+    }
+    var doc = gerarPDF(JSPDF);
+    var nomeArq = "diagnostico-" + (ULTIMO.nome.split(" ")[0].toLowerCase().normalize("NFD").replace(/[^a-z]/g, "") || "empresa") + ".pdf";
+    var celular = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
+    if (celular && navigator.canShare && window.File) {
+      try {
+        var arq = new File([doc.output("blob")], nomeArq, { type: "application/pdf" });
+        if (navigator.canShare({ files: [arq] })) {
+          navigator.share({ files: [arq], title: "Diagnóstico empresarial" }).then(function () {
+            aviso.textContent = "Pronto. Para guardar, escolha \"Salvar em Arquivos\" ou envie para você no WhatsApp.";
+          }).catch(function (e) {
+            if (e && e.name === "AbortError") return;
+            doc.save(nomeArq); aviso.textContent = "PDF baixado: " + nomeArq;
+          });
+          return;
+        }
+      } catch (e) {}
+    }
+    doc.save(nomeArq);
+    aviso.textContent = celular ? "PDF baixado: " + nomeArq + ". Ele fica na pasta Downloads (ou em Arquivos)." : "PDF baixado: " + nomeArq;
   }
+
+  // Página aberta pelo link do resultado: mostra o resultado de novo, sem
+  // gravar outro lead no CRM.
+  (function () {
+    var cod = params.get("r"), n = params.get("n");
+    if (!cod || cod.length !== PERGUNTAS.length || !n) return;
+    for (var i = 0; i < PERGUNTAS.length; i++) {
+      var v = parseInt(cod.charAt(i), 36);
+      if (isNaN(v) || v < 0 || v >= PERGUNTAS[i].o.length) return;
+      respostas[PERGUNTAS[i].id] = v;
+    }
+    renderResultado(calcular(), n.slice(0, 40));
+    setTimeout(function () {
+      $("print-aviso").textContent = "Toque em \"baixar em PDF\" para salvar.";
+      $("print").scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 800);
+  })();
 
   $("start").onclick = function () { idx = 0; mostrar("quiz"); renderPergunta(); };
   $("back").onclick = function () { if (idx > 0) { idx--; renderPergunta(); } };

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Diagnóstico da reunião | FM Consultoria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e0f11; --bg-card:#17181b; --bg-card-hover:#1e2023; --border:#2a2c30;
+    --gold:#c9a463; --gold-soft:#e4cf9c; --text:#f2f0ec; --text-muted:#9a9a9a;
+    --red:#d9776b; --amber:#d8b25a; --green:#7fb58a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:radial-gradient(circle at 50% 0%,#17181c 0%,#0e0f11 55%);background-color:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+  .wrap{max-width:780px;margin:0 auto;padding:32px 20px 80px}
+  .brand{text-align:center;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+  h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;margin:0}
+  h1{font-size:30px;line-height:1.2;text-align:center}
+  h1 em,h2 em{color:var(--gold)}
+  h2{font-size:22px;line-height:1.3;margin-bottom:4px}
+  .lead{color:var(--text-muted);font-size:14.5px;line-height:1.7;text-align:center;margin:12px 0 26px}
+  .block{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:22px 20px;margin-bottom:16px}
+  .block-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+  .block-head .n{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .block-head .live{font-size:12.5px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+  .hint{color:var(--text-muted);font-size:12.5px;line-height:1.6;margin:-6px 0 14px}
+  label{font-size:12.5px;color:var(--text-muted);display:block;margin-bottom:6px}
+  input[type=text],input[type=number],select,textarea{width:100%;padding:11px 12px;font-size:14.5px;font-family:inherit;color:var(--text);background:#121316;border:1px solid var(--border);border-radius:10px;outline:none}
+  textarea{min-height:64px;resize:vertical;line-height:1.5}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .grid.g2{grid-template-columns:1fr 1fr}
+  .q{margin:18px 0 0}
+  .q p{margin:0 0 8px;font-size:14.5px;line-height:1.45}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{padding:8px 12px;font-family:inherit;font-size:13px;line-height:1.35;color:var(--text);background:#121316;border:1px solid var(--border);border-radius:999px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+  .chip:hover{border-color:#3a3d42}
+  .chip.on{border-color:var(--gold);background:#1f1c16;color:var(--gold-soft)}
+  .notes{margin-top:16px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 20px;background:var(--gold);color:#0e0f11;font-weight:600;font-size:15px;font-family:inherit;border:0;border-radius:12px;cursor:pointer;box-shadow:0 8px 24px -8px rgba(201,164,99,.5)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--text-muted);box-shadow:none;border:1px solid var(--border);font-weight:500}
+  .btn-ghost:hover{color:var(--text);border-color:#3a3d42}
+  .row-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:12.5px;color:var(--text-muted)}
+  .link-btn{background:none;border:0;color:var(--text-muted);font-family:inherit;font-size:13px;cursor:pointer;padding:4px 0;text-decoration:underline}
+  .link-btn:hover{color:var(--text)}
+  .hidden{display:none!important}
+  /* resultado */
+  .score-card{text-align:center;padding:24px 20px}
+  .score{font-family:'Playfair Display',serif;font-size:60px;line-height:1;color:var(--gold)}
+  .score small{font-size:20px;color:var(--text-muted)}
+  .level{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+  .level-text{color:var(--text-muted);font-size:14px;line-height:1.7;margin:12px 0 0}
+  .section-label{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:26px 0 12px}
+  .bar-row{margin-bottom:12px}
+  .bar-head{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+  .bar-head span:last-child{color:var(--text-muted);font-variant-numeric:tabular-nums}
+  .bar{height:8px;background:var(--border);border-radius:8px;overflow:hidden}
+  .bar>div{height:100%;border-radius:8px}
+  .card{background:#121316;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;font-size:14px;line-height:1.65}
+  .card b{display:block;margin-bottom:3px;font-size:14.5px}
+  .card p{margin:0;color:var(--text-muted)}
+  .card .action{color:var(--text);margin-top:6px}
+  .card .valor{font-family:'Playfair Display',serif;color:var(--gold);font-size:22px;display:block;margin-bottom:2px}
+  .funil{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .funil div{background:#121316;border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+  .funil b{display:block;font-size:20px;font-family:'Playfair Display',serif;color:var(--text)}
+  .funil span{font-size:11.5px;color:var(--text-muted);line-height:1.4;display:block}
+  .funil em{font-style:normal;font-size:11.5px;display:block;margin-top:4px}
+  .interno{border:1px dashed #5a4a2a;background:#14120e}
+  .interno .tag{display:inline-block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#0e0f11;background:var(--gold);border-radius:6px;padding:3px 8px;margin-bottom:10px}
+  .interno p{margin:6px 0;font-size:14px;line-height:1.6;color:var(--text)}
+  .interno p span{color:var(--text-muted)}
+  details{margin-top:14px;font-size:13px;color:var(--text-muted)}
+  details summary{cursor:pointer}
+  details .grid{margin-top:12px}
+  .aviso{font-size:12.5px;color:var(--text-muted);text-align:center;min-height:18px;margin-top:10px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr 1fr}.funil{grid-template-columns:1fr 1fr}.row-btns{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">FM Consultoria · uso na reunião</div>
+  <h1>Diagnóstico da <em>reunião</em></h1>
+  <p class="lead">Preencha durante a conversa. As respostas ficam salvas neste navegador até você começar uma nova reunião. Nada é enviado para fora.</p>
+
+  <div class="topbar"><span id="salvo">Salvo automaticamente</span><button class="link-btn" id="nova">Começar nova reunião</button></div>
+
+  <div id="form"></div>
+
+  <button class="btn" id="gerar">Gerar diagnóstico</button>
+
+  <section id="resultado" class="hidden">
+    <div class="section-label">Resultado</div>
+    <div class="block score-card">
+      <div class="score" id="r-geral"></div>
+      <div class="level" id="r-nivel"></div>
+      <p class="level-text" id="r-nivel-txt"></p>
+    </div>
+    <div class="block">
+      <div class="section-label" style="margin-top:0">Os 6 pilares</div>
+      <div id="r-pilares"></div>
+    </div>
+    <div class="block" id="r-funil-box">
+      <div class="section-label" style="margin-top:0">Funil do mês</div>
+      <div class="funil" id="r-funil"></div>
+      <p class="hint" style="margin:12px 0 0" id="r-funil-txt"></p>
+    </div>
+    <div class="block">
+      <div class="section-label" style="margin-top:0">Onde o dinheiro está ficando na mesa</div>
+      <div id="r-vaz"></div>
+      <details>
+        <summary>Premissas do cálculo (dá para ajustar)</summary>
+        <div class="grid" id="premissas"></div>
+      </details>
+    </div>
+    <div class="block">
+      <div class="section-label" style="margin-top:0">Por onde começar</div>
+      <div id="r-comecar"></div>
+    </div>
+    <div class="block interno">
+      <span class="tag">Só para você · não vai no PDF</span>
+      <div id="r-interno"></div>
+    </div>
+    <div class="row-btns">
+      <button class="btn" id="pdf">Baixar PDF para enviar</button>
+      <button class="btn btn-ghost" id="copiar">Copiar resumo para o CRM</button>
+      <button class="btn btn-ghost" id="voltar">Voltar às perguntas</button>
+    </div>
+    <p class="aviso" id="aviso"></p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var CHAVE = "fm-reuniao-v1";
+  var PILARES = {
+    gestao: "Gestão e indicadores", marketing: "Marketing e captação", vendas: "Vendas",
+    base: "Base de clientes", financeiro: "Financeiro", pessoas: "Pessoas e processos"
+  };
+
+  // Números: campos livres. Vazio = não sabe (e isso também é achado).
+  var NUMEROS = [
+    { id: "fat", l: "Faturamento médio mensal (R$)" },
+    { id: "meta", l: "Meta mensal (R$)" },
+    { id: "ticket", l: "Ticket médio de um tratamento (R$)" },
+    { id: "midia", l: "Investimento em anúncios (R$/mês)" },
+    { id: "leads", l: "Contatos novos por mês" },
+    { id: "equipe", l: "Pessoas na equipe" },
+    { id: "ag", l: "% dos contatos que agendam" },
+    { id: "comp", l: "% dos agendados que comparecem" },
+    { id: "fech", l: "% dos que vêm que fecham" }
+  ];
+
+  // Perguntas por pilar: alternativas da melhor (3 pontos) para a pior (0).
+  // "s" muda a pontuação quando há mais de 4 alternativas.
+  var PERGUNTAS = [
+    { id: "metas", p: "gestao", q: "Tem metas mensais de faturamento, vendas e marketing?",
+      o: ["Por área, acompanho toda semana", "Sim, mas olho só no fim do mês", "Só uma meta geral", "Não tem meta"] },
+    { id: "numeros", p: "gestao", q: "Onde ficam os números da clínica?",
+      o: ["Painel atualizado", "Planilhas que alguém atualiza", "Espalhados em sistemas", "Na cabeça do dono"] },
+    { id: "reuniao", p: "gestao", q: "A equipe olha os números junto com o dono?",
+      o: ["Toda semana", "Uma vez por mês", "Só quando dá problema", "Nunca"] },
+
+    { id: "resposta", p: "marketing", q: "Em quanto tempo responde a primeira mensagem?",
+      o: ["Até 5 minutos", "Até 1 hora", "No mesmo dia", "No dia seguinte", "Às vezes ninguém responde"], s: [3, 2, 1, 0, 0] },
+    { id: "registro", p: "marketing", q: "Quem pergunta e não agenda fica registrado?",
+      o: ["Todos, num CRM", "A maioria, em planilha ou WhatsApp", "Só quem fecha", "Não registra"] },
+    { id: "cac", p: "marketing", q: "Sabe quanto custa cada paciente novo que vem do anúncio?",
+      o: ["Sei, por canal", "Sei o gasto, não por paciente", "Tenho uma ideia", "Não sei"] },
+    { id: "canais", p: "marketing", q: "De onde vêm os pacientes novos?",
+      o: ["Várias frentes medidas (anúncio, indicação, retorno)", "Duas frentes", "Quase tudo de uma fonte só", "Não sabe dizer"] },
+
+    { id: "processo", p: "vendas", q: "Como funciona a venda do tratamento?",
+      o: ["Roteiro e etapas acompanhadas", "Tem roteiro, cada um faz do seu jeito", "Depende de quem atende", "Não existe processo"] },
+    { id: "followup", p: "vendas", q: "O que acontece com quem recebeu orçamento e não fechou?",
+      o: ["Acompanhamento programado por semanas", "Um ou dois contatos", "Só se a pessoa procurar", "Ninguém volta a falar"] },
+    { id: "desconto", p: "vendas", q: "Com que frequência fecha com desconto?",
+      o: ["Raramente, com regra", "Às vezes", "Na maioria das vendas", "Quase sempre"] },
+
+    { id: "lista", p: "base", q: "Tem a lista de pacientes com contato e histórico?",
+      o: ["No sistema, separada por perfil", "Tem, desorganizada", "Só de parte", "Não"] },
+    { id: "ativacao", p: "base", q: "Os pacientes antigos recebem contato ou campanha?",
+      o: ["Todo mês, com calendário", "Algumas vezes por ano", "Só em datas especiais", "Nunca"] },
+    { id: "indicacao", p: "base", q: "Como funcionam as indicações?",
+      o: ["Programa com regra e incentivo", "Pede de vez em quando", "Chegam sozinhas", "Nunca pensou nisso"] },
+
+    { id: "separa", p: "financeiro", q: "A conta da clínica é separada da conta pessoal?",
+      o: ["Totalmente, com pró-labore definido", "Separada, mas sem pró-labore fixo", "Mistura às vezes", "Tudo junto"] },
+    { id: "pagar", p: "financeiro", q: "Contas a pagar e a receber estão controladas?",
+      o: ["Num sistema, em dia", "Em planilha, quase em dia", "Controle parcial", "Sem controle"] },
+    { id: "banco", p: "financeiro", q: "Alguém confere o que entrou e saiu com o extrato do banco?",
+      o: ["Todo dia", "Toda semana", "Quando sobra tempo", "Ninguém confere"] },
+    { id: "dre", p: "financeiro", q: "Sabe quanto a clínica lucrou no mês passado?",
+      o: ["Sei, pelo DRE até o dia 10", "Sei, mas o número sai atrasado", "Só o contador sabe", "Não sei"] },
+    { id: "caixa", p: "financeiro", q: "Sabe quanto vai ter em caixa nos próximos meses?",
+      o: ["Projeção de 90 dias ou mais", "Só o mês atual", "Olho o saldo do banco", "Não"] },
+    { id: "cobranca", p: "financeiro", q: "Como é a cobrança de quem atrasa?",
+      o: ["Régua definida, conferência diária", "Toda semana", "Quando lembra", "Não cobra"] },
+
+    { id: "ausencia", p: "pessoas", q: "Se o dono se afastar 30 dias, o que acontece?",
+      o: ["Funciona normal", "Funciona, resultado cai", "Muita coisa trava", "Para"] },
+    { id: "cargos", p: "pessoas", q: "Cada pessoa sabe o que se espera dela?",
+      o: ["Função descrita e meta individual", "Função descrita, sem meta", "Combinado informal", "Não"] },
+    { id: "processos", p: "pessoas", q: "Atendimento, venda e financeiro estão escritos?",
+      o: ["Sim, e a equipe segue", "Escritos, ninguém segue", "Só alguns", "Não"] }
+  ];
+
+  var FECHO = [
+    { id: "desafio", r: "Momento", q: "Qual frase descreve melhor o momento?",
+      o: ["Não chegam pacientes suficientes", "Chegam, mas não fecham", "Só fecha com desconto", "Vende, mas não sobra dinheiro", "O paciente não volta", "O financeiro está uma bagunça", "As vendas sobem e descem sem explicação"] },
+    { id: "urgencia", r: "Urgência", q: "Quando precisa resolver?",
+      o: ["Agora, este mês", "Nos próximos 3 meses", "Sem pressa"] },
+    { id: "decisor", r: "Decisão", q: "Quem decide a contratação?",
+      o: ["Só a pessoa da reunião", "Junto com sócio(a)", "Precisa consultar alguém"] }
+  ];
+
+  var LEITURA = {
+    gestao: { baixo: "A clínica é gerida pela sensação, não pelos números. Sem meta desdobrada e sem rotina de acompanhamento, os problemas só aparecem quando já viraram falta de caixa.",
+      medio: "Os números existem, mas chegam tarde ou separados. Quem decide olha o resultado do mês, não as etapas que produziram esse resultado.",
+      alto: "Há metas e rotina de acompanhamento. O próximo passo é ligar cada meta a um indicador de processo com dono.",
+      acao: "Definir 5 indicadores da semana (contatos, agendamentos, fechamentos, recebido e caixa) e uma reunião fixa de 30 minutos para olhá-los." },
+    marketing: { baixo: "Quem pergunta e não agenda some, e o anúncio paga de novo pela mesma pessoa. Sem saber de onde vem cada paciente nem quanto ele custa, não dá para decidir onde investir.",
+      medio: "Os contatos chegam, mas sem registro completo nem custo por paciente. Investir mais sem esses números pode acelerar o prejuízo.",
+      alto: "A captação é medida. Vale comparar o custo de cada paciente com o ticket e diversificar as frentes além do anúncio.",
+      acao: "Registrar todo contato, inclusive quem não agendou, responder em minutos e medir quanto custa cada paciente por canal." },
+    vendas: { baixo: "A venda depende de quem atende. Sem processo e sem acompanhamento, a maior parte dos orçamentos se perde por esquecimento, não por preço.",
+      medio: "Existe um jeito de vender, mas não é seguido por todos, e o acompanhamento para cedo. O desconto vira a ferramenta de fechamento.",
+      alto: "O processo comercial está de pé. O ganho agora está em achar a etapa com mais perda e trabalhar só nela.",
+      acao: "Escrever o roteiro de atendimento e criar uma sequência de acompanhamento para quem recebeu orçamento e não fechou." },
+    base: { baixo: "Os pacientes atuais, a fonte de receita mais barata, estão parados. Cada venda nova custa como se fosse a primeira.",
+      medio: "A base existe, mas é pouco trabalhada. Retorno e indicação ficam ao acaso.",
+      alto: "A base é ativada com frequência. Dá para avançar em ticket médio e num programa de indicação com regra.",
+      acao: "Organizar a lista de pacientes e de quem recebeu orçamento, e montar um calendário mensal de contato." },
+    financeiro: { baixo: "Não dá para saber se a clínica dá lucro nem quanto caixa haverá no mês que vem. Vender mais nesse cenário pode piorar o caixa.",
+      medio: "O financeiro registra, mas não orienta decisão. Sem conferência com o banco e sem projeção, o aperto de caixa chega de surpresa.",
+      alto: "O financeiro está estruturado. O próximo nível é ler a margem por tratamento e o lucro no caixa, não só no DRE.",
+      acao: "Separar as contas, conferir o banco toda semana, fechar o resultado do mês até o dia 10 e projetar o caixa dos próximos 90 dias." },
+    pessoas: { baixo: "A clínica depende do dono para quase tudo. Isso trava o crescimento e transforma qualquer ausência em queda de resultado.",
+      medio: "A equipe sabe o que fazer no dia a dia, mas sem meta individual e processo escrito o padrão muda de pessoa para pessoa.",
+      alto: "Há clareza de papéis e processo. Agora é medir desempenho individual e formar lideranças.",
+      acao: "Escrever os 3 processos que mais dependem do dono e dar a cada pessoa uma meta que dá para medir." }
+  };
+
+  // Premissas dos cálculos de dinheiro na mesa (editáveis na tela).
+  var PREM_PADRAO = { refAg: 35, refComp: 75, refFech: 45, recup: 8 };
+  var PREM_ROT = { refAg: "Referência de agendamento (%)", refComp: "Referência de comparecimento (%)", refFech: "Referência de fechamento (%)", recup: "Orçamentos recuperáveis com acompanhamento (%)" };
+  var ESFRIA = [0.05, 0.15, 0.25, 0.35, 0.45];       // contatos que esfriam por tempo de resposta
+  var RECUP_FU = [0.25, 0.5, 0.85, 1];                // quanto da recuperação ainda falta, pela resposta de acompanhamento
+
+  var PRECO = { d1: 2900, impl: 2500, A: 7000, B: 10500, C: 15000 };
+
+  var st = { id: {}, num: {}, r: {}, notas: {}, prem: Object.assign({}, PREM_PADRAO) };
+  try { var s = JSON.parse(localStorage.getItem(CHAVE)); if (s) st = Object.assign(st, s); st.prem = Object.assign({}, PREM_PADRAO, st.prem); } catch (e) {}
+  function salvar() {
+    localStorage.setItem(CHAVE, JSON.stringify(st));
+    $("salvo").textContent = "Salvo às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  }
+  function $(id) { return document.getElementById(id); }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function reais(v) { return "R$ " + Math.round(v).toLocaleString("pt-BR"); }
+  function arred(v) { return v >= 10000 ? Math.round(v / 1000) * 1000 : Math.round(v / 100) * 100; }
+  function num(id) { var v = st.num[id]; if (v === "" || v == null) return null; v = parseFloat(String(v).replace(/\./g, "").replace(",", ".")); return isNaN(v) ? null : v; }
+  function pct(id) { var v = num(id); return v == null ? null : Math.min(Math.max(v, 0), 100) / 100; }
+
+  // ---------- formulário ----------
+  function chips(grupo, p) {
+    return '<div class="q"><p>' + esc(p.q) + '</p><div class="chips">' + p.o.map(function (t, i) {
+      return '<button type="button" class="chip' + (st.r[p.id] === i ? " on" : "") + '" data-q="' + p.id + '" data-i="' + i + '">' + esc(t) + "</button>";
+    }).join("") + "</div></div>";
+  }
+  function montar() {
+    var h = "";
+    h += '<div class="block"><div class="block-head"><span class="n">Quem é</span></div><div class="grid">' +
+      campo("id", "nome", "Nome") + campo("id", "empresa", "Clínica ou empresa") + campo("id", "cidade", "Cidade") +
+      "</div></div>";
+    h += '<div class="block"><div class="block-head"><span class="n">Números do mês</span></div><p class="hint">Pergunte e anote o que a pessoa souber. Deixe em branco o que ela não sabe: não saber também entra no diagnóstico.</p><div class="grid">' +
+      NUMEROS.map(function (n) { return campo("num", n.id, n.l, "number"); }).join("") + "</div>" +
+      nota("numeros") + "</div>";
+    Object.keys(PILARES).forEach(function (k) {
+      h += '<div class="block"><div class="block-head"><span class="n">' + PILARES[k] + '</span><span class="live" id="live-' + k + '"></span></div>' +
+        PERGUNTAS.filter(function (p) { return p.p === k; }).map(function (p) { return chips(k, p); }).join("") +
+        nota(k) + "</div>";
+    });
+    h += '<div class="block"><div class="block-head"><span class="n">Para fechar</span></div>' + FECHO.map(function (p) { return chips("fecho", p); }).join("") +
+      '<div class="grid g2" style="margin-top:16px">' + area("objetivo", "Onde quer estar daqui a 12 meses") + area("tentou", "O que já tentou e não funcionou") + "</div></div>";
+    $("form").innerHTML = h;
+    Object.keys(PILARES).forEach(atualizarLive);
+  }
+  function campo(grp, id, l, tipo) {
+    var v = (st[grp][id] == null ? "" : st[grp][id]);
+    return '<div><label>' + esc(l) + '</label><input type="' + (tipo === "number" ? "text\" inputmode=\"decimal" : "text") + '" data-grp="' + grp + '" data-id="' + id + '" value="' + esc(v) + '"></div>';
+  }
+  function area(id, l) { return '<div><label>' + esc(l) + '</label><textarea data-grp="notas" data-id="' + id + '">' + esc(st.notas[id] || "") + "</textarea></div>"; }
+  function nota(id) { return '<div class="notes">' + area(id, "Anotações (o que a pessoa disse)") + "</div>"; }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    var q = b.dataset.q, i = +b.dataset.i;
+    st.r[q] = st.r[q] === i ? undefined : i;
+    b.parentNode.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("on", +c.dataset.i === st.r[q]); });
+    var p = PERGUNTAS.filter(function (x) { return x.id === q; })[0];
+    if (p) atualizarLive(p.p);
+    salvar();
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target; if (!t.dataset.grp) return;
+    if (t.dataset.grp === "prem") { st.prem[t.dataset.id] = parseFloat(t.value.replace(",", ".")) || 0; salvar(); render(); return; }
+    st[t.dataset.grp][t.dataset.id] = t.value; salvar();
+  });
+
+  // ---------- cálculo ----------
+  function pontos(p) { var i = st.r[p.id]; if (typeof i !== "number") return null; return p.s ? p.s[i] : 3 - i; }
+  function notaPilar(k) {
+    var qs = PERGUNTAS.filter(function (p) { return p.p === k; });
+    var resp = qs.map(pontos).filter(function (v) { return v != null; });
+    if (!resp.length) return null;
+    return { n: Math.round(resp.reduce(function (a, b) { return a + b; }, 0) / (resp.length * 3) * 100), feitas: resp.length, total: qs.length };
+  }
+  function atualizarLive(k) {
+    var r = notaPilar(k), el = $("live-" + k); if (!el) return;
+    el.textContent = r ? r.n + "/100 · " + r.feitas + " de " + r.total : "";
+  }
+  function nivel(n) {
+    if (n < 40) return { nome: "Crítico", cor: "var(--red)", fundo: "#2a1715", texto: "A clínica funciona no improviso. O dinheiro perdido hoje vem menos do mercado e mais da falta de processo e de números." };
+    if (n < 60) return { nome: "Em risco", cor: "var(--amber)", fundo: "#2a2312", texto: "Existe esforço, mas sem método. A clínica cresce quando o dono empurra e para quando ele solta." };
+    if (n < 80) return { nome: "Em evolução", cor: "var(--amber)", fundo: "#2a2312", texto: "A base está de pé. O ganho agora está em ajustar as etapas que ainda vazam e transformar rotina em método." };
+    return { nome: "Estruturada", cor: "var(--green)", fundo: "#16241a", texto: "A clínica tem método. O próximo passo é escalar sem perder controle." };
+  }
+  function faixa(n) { return n < 40 ? "baixo" : n < 70 ? "medio" : "alto"; }
+  function corBarra(n) { return n < 40 ? "var(--red)" : n < 70 ? "var(--amber)" : "var(--green)"; }
+
+  function vazamentos() {
+    var P = st.prem, L = num("leads"), T = num("ticket"), a = pct("ag"), c = pct("comp"), f = pct("fech");
+    var rA = P.refAg / 100, rC = P.refComp / 100, rF = P.refFech / 100;
+    var out = [];
+    if (L && T) {
+      var a2 = a == null ? rA : a, c2 = c == null ? rC : c, f2 = f == null ? rF : f;
+      if (typeof st.r.resposta === "number") {
+        var esf = ESFRIA[st.r.resposta], pes = Math.max(Math.round(L * esf), 1);
+        out.push({ k: "resposta", t: "Demora para responder", v: L * esf * a2 * c2 * f2 * T,
+          x: "Com a primeira resposta " + ["em até 5 minutos", "em até 1 hora", "só no mesmo dia", "só no dia seguinte", "às vezes nunca chegando"][st.r.resposta] + ", cerca de " + pes + " dos " + L + " contatos do mês esfriam antes de conversar de verdade com a equipe." });
+      }
+      if (a != null && a < rA) out.push({ k: "ag", t: "Contatos que não viram agendamento", v: L * (rA - a) * c2 * f2 * T,
+        x: "Agenda " + Math.round(a * 100) + "% dos contatos. Chegando a " + P.refAg + "%, seriam " + Math.round(L * (rA - a)) + " avaliações a mais por mês." });
+      if (c != null && c < rC) out.push({ k: "comp", t: "Faltas na avaliação", v: L * a2 * (rC - c) * f2 * T,
+        x: Math.round(c * 100) + "% dos agendados comparecem. Com confirmação e lembrete chegando a " + P.refComp + "%, seriam " + Math.max(Math.round(L * a2 * (rC - c)), 1) + " pacientes a mais na cadeira." });
+      if (f != null && f < rF) out.push({ k: "fech", t: "Avaliações que não fecham", v: L * a2 * c2 * (rF - f) * T,
+        x: "Fecha " + Math.round(f * 100) + "% de quem vem. Chegando a " + P.refFech + "%, seriam " + Math.max(Math.round(L * a2 * c2 * (rF - f)), 1) + " tratamentos a mais por mês." });
+      if (typeof st.r.followup === "number" && st.r.followup > 0) {
+        var orc = L * a2 * c2 * (1 - f2);
+        out.push({ k: "fu", t: "Orçamentos sem acompanhamento", v: orc * (P.recup / 100) * RECUP_FU[st.r.followup] * T,
+          x: "São cerca de " + Math.round(orc) + " orçamentos por mês que não fecham na hora, e o acompanhamento hoje é: " + PERGUNTAS[8].o[st.r.followup].toLowerCase() + "." });
+      }
+    }
+    out.forEach(function (o) { o.v = arred(o.v); });
+    return out.filter(function (o) { return o.v > 0; }).sort(function (x, y) { return y.v - x.v; });
+  }
+
+  function resultado() {
+    var notas = {}, vals = [];
+    Object.keys(PILARES).forEach(function (k) { var r = notaPilar(k); notas[k] = r ? r.n : null; if (r) vals.push(r.n); });
+    var geral = vals.length ? Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length) : null;
+    var ordem = Object.keys(PILARES).filter(function (k) { return notas[k] != null; }).sort(function (a, b) { return notas[a] - notas[b]; });
+    var semNumeros = ["leads", "ag", "comp", "fech", "ticket"].filter(function (k) { return num(k) == null; });
+    return { notas: notas, geral: geral, ordem: ordem, vaz: vazamentos(), semNumeros: semNumeros };
+  }
+
+  function recomendacao(R) {
+    var fat = num("fat"), n = R.notas;
+    var estrutura = ["financeiro", "gestao", "pessoas"].some(function (k) { return n[k] != null && n[k] < 50; });
+    var fx = fat == null ? null : fat < 30000 ? "abaixo" : fat < 100000 ? "A" : fat < 300000 ? "B" : "C";
+    var gestao = estrutura || fx === "B" || fx === "C";
+    if (fx === "abaixo") gestao = false;
+    var preco = gestao ? (fx && fx !== "abaixo" ? PRECO[fx] : null) : PRECO.d1;
+    var porque = gestao
+      ? (estrutura ? "Os pilares de estrutura (" + ["financeiro", "gestao", "pessoas"].filter(function (k) { return n[k] != null && n[k] < 50; }).map(function (k) { return PILARES[k].toLowerCase(); }).join(", ") + ") estão abaixo de 50: só captar mais pacientes não resolve." : "Pelo porte, o ganho está em gestão completa, não só na captação.")
+      : (fx === "abaixo" ? "Faturamento abaixo da faixa A: começar pela captação e atendimento." : "A estrutura aguenta; o gargalo está em captar e converter.");
+    return { gestao: gestao, fx: fx, preco: preco, porque: porque };
+  }
+
+  // ---------- tela de resultado ----------
+  var ULTIMO = null;
+  function render() {
+    var R = resultado(); ULTIMO = R;
+    if (R.geral == null) { $("aviso").textContent = "Responda ao menos uma pergunta dos pilares."; return false; }
+    var nv = nivel(R.geral);
+    $("r-geral").innerHTML = R.geral + "<small>/100</small>";
+    $("r-nivel").textContent = nv.nome; $("r-nivel").style.color = nv.cor; $("r-nivel").style.background = nv.fundo;
+    $("r-nivel-txt").textContent = nv.texto;
+    $("r-pilares").innerHTML = Object.keys(PILARES).map(function (k) {
+      var n = R.notas[k];
+      return '<div class="bar-row"><div class="bar-head"><span>' + PILARES[k] + "</span><span>" + (n == null ? "não avaliado" : n) + '</span></div><div class="bar"><div style="width:' + (n == null ? 0 : Math.max(n, 3)) + "%;background:" + corBarra(n || 0) + '"></div></div></div>';
+    }).join("");
+
+    // funil
+    var L = num("leads"), a = pct("ag"), c = pct("comp"), f = pct("fech"), T = num("ticket");
+    if (L) {
+      var ag = a != null ? L * a : null, cp = ag != null && c != null ? ag * c : null, fe = cp != null && f != null ? cp * f : null;
+      var P = st.prem;
+      var cel = function (v, rot, taxa, ref) {
+        return "<div><b>" + (v == null ? "?" : Math.round(v)) + "</b><span>" + rot + "</span>" +
+          (taxa == null ? "" : '<em style="color:' + (taxa * 100 >= ref ? "var(--green)" : "var(--red)") + '">' + Math.round(taxa * 100) + "% · ref. " + ref + "%</em>") + "</div>";
+      };
+      $("r-funil").innerHTML = cel(L, "contatos por mês") + cel(ag, "agendam", a, P.refAg) + cel(cp, "comparecem", c, P.refComp) + cel(fe, "fecham", f, P.refFech);
+      var txt = [];
+      if (fe != null && T) txt.push("Faturamento novo pelo funil: cerca de " + reais(fe * T) + " por mês (" + Math.round(fe) + " tratamentos de " + reais(T) + ").");
+      if (num("midia") && fe) txt.push("Custo de anúncio por paciente que fechou: " + reais(num("midia") / fe) + ".");
+      $("r-funil-txt").textContent = txt.join(" ");
+      $("r-funil-box").classList.remove("hidden");
+    } else $("r-funil-box").classList.add("hidden");
+
+    // vazamentos
+    var vz = R.vaz;
+    var h = vz.slice(0, 3).map(function (o) { return '<div class="card"><span class="valor">' + reais(o.v) + "/mês</span><b>" + esc(o.t) + "</b><p>" + esc(o.x) + "</p></div>"; }).join("");
+    if (!vz.length) h = '<div class="card"><b>Sem números suficientes para estimar</b><p>Faltam: ' + R.semNumeros.map(function (k) { return NUMEROS.filter(function (n) { return n.id === k; })[0].l.toLowerCase(); }).join(", ") + ". Não saber quantos contatos chegam e quantos fecham já é o primeiro achado: sem contar, não dá para saber onde o dinheiro escapa.</p></div>";
+    else h += '<p class="hint" style="margin:6px 0 0">Estimativas conservadoras e separadas (não se somam integralmente), com os números informados na conversa. Não são promessa de resultado.</p>';
+    $("r-vaz").innerHTML = h;
+    $("premissas").innerHTML = Object.keys(PREM_ROT).map(function (k) { return '<div><label>' + PREM_ROT[k] + '</label><input type="text" inputmode="decimal" data-grp="prem" data-id="' + k + '" value="' + st.prem[k] + '"></div>'; }).join("");
+
+    // por onde começar
+    $("r-comecar").innerHTML = R.ordem.slice(0, 3).map(function (k, i) {
+      return '<div class="card"><b>' + (i + 1) + ". " + PILARES[k] + " · " + R.notas[k] + "/100</b><p>" + LEITURA[k][faixa(R.notas[k])] + '</p><p class="action">Primeiro passo: ' + LEITURA[k].acao + "</p></div>";
+    }).join("");
+
+    // interno
+    var rc = recomendacao(R), maior = vz[0];
+    var oferta = rc.gestao
+      ? "Degrau 2 · Gestão Completa" + (rc.fx && rc.fx !== "abaixo" ? " · faixa " + rc.fx + " · " + reais(rc.preco) + "/mês" : " · faixa a definir (faturamento não informado)") + " · mínimo 4 meses, 1º mês é o Raio X"
+      : "Degrau 1 · Máquina de Pacientes · " + reais(PRECO.d1) + "/mês + implantação " + reais(PRECO.impl);
+    var hi = "<p><b>Recomendação:</b> " + oferta + "</p><p><span>Por quê:</span> " + esc(rc.porque) + "</p>";
+    if (maior && rc.preco) hi += "<p><span>Argumento:</span> só o maior vazamento (" + esc(maior.t.toLowerCase()) + ", " + reais(maior.v) + "/mês) equivale a " + (maior.v / rc.preco).toFixed(1).replace(".", ",") + "x a mensalidade.</p>";
+    var fe2 = FECHO.map(function (p) { return typeof st.r[p.id] === "number" ? p.r + ": " + p.o[st.r[p.id]] : null; }).filter(Boolean);
+    if (fe2.length) hi += "<p><span>Fechamento:</span> " + esc(fe2.join(" · ")) + "</p>";
+    if (st.notas.objetivo) hi += "<p><span>Objetivo em 12 meses:</span> " + esc(st.notas.objetivo) + "</p>";
+    if (st.notas.tentou) hi += "<p><span>Já tentou:</span> " + esc(st.notas.tentou) + "</p>";
+    $("r-interno").innerHTML = hi;
+    ULTIMO.rc = rc; ULTIMO.oferta = oferta; ULTIMO.nv = nv;
+    return true;
+  }
+
+  $("gerar").onclick = function () {
+    if (render()) { $("resultado").classList.remove("hidden"); $("aviso").textContent = ""; $("resultado").scrollIntoView({ behavior: "smooth" }); }
+    else alert("Responda ao menos uma pergunta dos pilares para gerar o diagnóstico.");
+  };
+  $("voltar").onclick = function () { window.scrollTo({ top: 0, behavior: "smooth" }); };
+  $("nova").onclick = function () {
+    if (!confirm("Apagar as respostas desta reunião e começar outra?")) return;
+    localStorage.removeItem(CHAVE); st = { id: {}, num: {}, r: {}, notas: {}, prem: Object.assign({}, PREM_PADRAO) };
+    $("resultado").classList.add("hidden"); montar(); window.scrollTo({ top: 0 });
+  };
+
+  // ---------- resumo para o CRM ----------
+  $("copiar").onclick = function () {
+    var R = ULTIMO; if (!R) return;
+    var l = [];
+    l.push("DIAGNÓSTICO DA REUNIÃO · " + new Date().toLocaleDateString("pt-BR") + " · " + [st.id.nome, st.id.empresa, st.id.cidade].filter(Boolean).join(" · "));
+    l.push("Nota geral: " + R.geral + "/100 (" + R.nv.nome + ")");
+    l.push("Pilares: " + Object.keys(PILARES).map(function (k) { return PILARES[k] + " " + (R.notas[k] == null ? "-" : R.notas[k]); }).join(" · "));
+    var ns = NUMEROS.filter(function (n) { return num(n.id) != null; }).map(function (n) { return n.l.replace(/ \(.*\)/, "") + ": " + st.num[n.id]; });
+    if (ns.length) l.push("Números: " + ns.join(" · "));
+    if (R.vaz.length) l.push("Dinheiro na mesa: " + R.vaz.slice(0, 3).map(function (o) { return o.t + " " + reais(o.v) + "/mês"; }).join(" · "));
+    l.push("Recomendação: " + R.oferta);
+    FECHO.forEach(function (p) { if (typeof st.r[p.id] === "number") l.push(p.r + ": " + p.o[st.r[p.id]]); });
+    Object.keys(st.notas).forEach(function (k) { if (st.notas[k]) l.push((PILARES[k] || { numeros: "Números", objetivo: "Objetivo 12 meses", tentou: "Já tentou" }[k] || k) + ": " + st.notas[k]); });
+    navigator.clipboard.writeText(l.join("\n")).then(function () { $("aviso").textContent = "Resumo copiado. Cole nas observações do lead no CRM."; });
+  };
+
+  // ---------- PDF para a cliente (sem preço e sem anotações internas) ----------
+  function carregarJsPDF() {
+    return new Promise(function (ok, erro) {
+      if (window.jspdf) return ok(window.jspdf.jsPDF);
+      var s = document.createElement("script");
+      s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+      s.onload = function () { ok(window.jspdf.jsPDF); }; s.onerror = erro;
+      document.head.appendChild(s);
+    });
+  }
+  function limpar(t) { return String(t).replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/→/g, "-").replace(/[–—]/g, "-").replace(/·/g, "-"); }
+  $("pdf").onclick = function () {
+    var R = ULTIMO; if (!R) return;
+    $("aviso").textContent = "Gerando o PDF…";
+    carregarJsPDF().then(function (jsPDF) {
+      var doc = new jsPDF({ unit: "mm", format: "a4" });
+      var M = 18, LW = 210 - 2 * M, y = 0;
+      var NAVY = [10, 10, 10], GOLDC = [184, 146, 62], TXT = [40, 40, 40], MUT = [110, 110, 110];
+      function pagina(h) { if (y + h > 282) { doc.addPage(); y = 20; } }
+      function texto(t, size, cor, estilo, gap) {
+        doc.setFont("helvetica", estilo || "normal"); doc.setFontSize(size); doc.setTextColor.apply(doc, cor);
+        doc.splitTextToSize(limpar(t), LW).forEach(function (l) { pagina(size * 0.45); doc.text(l, M, y); y += size * 0.45; });
+        y += gap == null ? 2 : gap;
+      }
+      function rotulo(t) { y += 3; pagina(14); texto(t.toUpperCase(), 9, GOLDC, "bold", 1); doc.setDrawColor.apply(doc, GOLDC); doc.setLineWidth(0.3); doc.line(M, y, M + 20, y); y += 5; }
+      var nome = (st.id.nome || "").trim(), emp = (st.id.empresa || "").trim();
+      doc.setFillColor.apply(doc, NAVY); doc.rect(0, 0, 210, 34, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor.apply(doc, GOLDC);
+      doc.text("FM CONSULTORIA - DIAGNÓSTICO DA REUNIÃO", M, 13);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(17); doc.setTextColor(255, 255, 255);
+      doc.text(limpar(emp || (nome ? "Diagnóstico de " + nome.split(" ")[0] : "Diagnóstico")), M, 24);
+      doc.setFontSize(9); doc.setTextColor(190, 190, 190);
+      doc.text(new Date().toLocaleDateString("pt-BR"), 210 - M, 24, { align: "right" });
+      y = 48;
+      doc.setFont("helvetica", "bold"); doc.setFontSize(32); doc.setTextColor.apply(doc, GOLDC);
+      doc.text(String(R.geral), M, y);
+      var w = doc.getTextWidth(String(R.geral));
+      doc.setFontSize(13); doc.setTextColor.apply(doc, MUT); doc.text("/100   Nível: " + R.nv.nome, M + w + 2, y);
+      y += 8; texto(R.nv.texto, 10.5, TXT);
+      rotulo("Os 6 pilares");
+      Object.keys(PILARES).forEach(function (k) {
+        var n = R.notas[k]; if (n == null) return;
+        pagina(10);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor.apply(doc, TXT);
+        doc.text(limpar(PILARES[k]), M, y); doc.text(String(n), 210 - M, y, { align: "right" });
+        y += 2; doc.setFillColor(230, 230, 230); doc.rect(M, y, LW, 2.2, "F");
+        doc.setFillColor.apply(doc, n < 40 ? [200, 70, 60] : n < 70 ? [220, 150, 40] : [60, 160, 90]);
+        doc.rect(M, y, Math.max(n, 3) / 100 * LW, 2.2, "F"); y += 7;
+      });
+      var L = num("leads");
+      if (L) {
+        rotulo("Funil do mês");
+        texto(Array.prototype.map.call(document.querySelectorAll("#r-funil div"), function (d) { return d.querySelector("b").textContent + " " + d.querySelector("span").textContent; }).join("  >  "), 10.5, NAVY, "bold", 1);
+        if ($("r-funil-txt").textContent) texto($("r-funil-txt").textContent, 10, TXT);
+      }
+      rotulo("Onde o dinheiro está ficando na mesa");
+      if (R.vaz.length) {
+        R.vaz.slice(0, 3).forEach(function (o) { texto(o.t + ": cerca de " + reais(o.v) + " por mês", 11, NAVY, "bold", 1); texto(o.x, 10, TXT, "normal", 3); });
+        texto("Estimativas conservadoras e separadas, feitas com os números informados na conversa. Não são promessa de resultado.", 8.5, MUT);
+      } else texto("Faltaram números para estimar. Não saber quantos contatos chegam e quantos fecham já é o primeiro achado: sem contar, não dá para saber onde o dinheiro escapa.", 10, TXT);
+      rotulo("Por onde começar");
+      R.ordem.slice(0, 3).forEach(function (k, i) {
+        texto((i + 1) + ". " + PILARES[k] + " - " + R.notas[k] + "/100", 11, NAVY, "bold", 1);
+        texto(LEITURA[k][faixa(R.notas[k])], 10, TXT, "normal", 1);
+        texto("Primeiro passo: " + LEITURA[k].acao, 10, GOLDC, "normal", 4);
+      });
+      if (typeof st.r.desafio === "number" || st.notas.objetivo) {
+        rotulo("O que ouvimos de você");
+        if (typeof st.r.desafio === "number") texto('Momento: "' + FECHO[0].o[st.r.desafio] + '"', 10.5, TXT, "normal", 1);
+        if (st.notas.objetivo) texto("Onde quer estar em 12 meses: " + st.notas.objetivo, 10.5, TXT);
+      }
+      y += 4; pagina(28);
+      doc.setFillColor(248, 244, 232); doc.rect(M, y, LW, 24, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor.apply(doc, NAVY);
+      doc.text(limpar("Próximo passo: Raio X Empresarial"), M + 5, y + 8);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor.apply(doc, TXT);
+      doc.text(doc.splitTextToSize(limpar("30 dias para transformar este diagnóstico em plano de ação, com os números reais da clínica. WhatsApp (17) 99626-3826 - fernandomacedoconsultoria.com.br"), LW - 10), M + 5, y + 14);
+      var arq = "Diagnostico FM - " + (emp || nome || "reuniao").replace(/[\\/:*?"<>|]/g, "") + ".pdf";
+      doc.save(arq);
+      $("aviso").textContent = "PDF baixado: " + arq + ". Esse arquivo não mostra preço nem as suas anotações.";
+    }).catch(function () { $("aviso").textContent = "Não consegui carregar o gerador de PDF. Verifique a internet e tente de novo."; });
+  };
+
+  montar();
+})();
+</script>
+</body>
+</html>

@@ -228,6 +228,15 @@
     line-height: 1.8;
   }
 
+  .marcas { padding: 44px 48px 52px; background: var(--surface); border-top: 0.5px solid rgba(255,255,255,0.06); }
+  .marcas-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+  .marcas .section-label { margin-bottom: 28px; }
+  .marcas-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 32px 40px; align-items: center; }
+  .marcas-grid li { display: flex; align-items: center; justify-content: center; height: 76px; }
+  .marcas-grid img { height: var(--h); max-width: 100%; width: auto; object-fit: contain; opacity: 0.8; transition: opacity .2s; }
+  .marcas-grid li:hover img { opacity: 1; }
+  @media (max-width: 900px) { .marcas { padding: 40px 24px 44px; } .marcas-grid { grid-template-columns: repeat(3, 1fr); gap: 28px 24px; } }
+  @media (max-width: 420px) { .marcas-grid li { height: 64px; } .marcas-grid img { height: calc(var(--h) * 0.8); } }
   .praticas { background: var(--black); border-top: 0.5px solid rgba(255,255,255,0.06); }
   .praticas-inner { max-width: 1100px; margin: 0 auto; }
   .praticas-lead { font-size: 17px; color: var(--gray); margin: -8px 0 48px; max-width: 60ch; }
@@ -705,6 +714,21 @@
       <a href="https://fernandomacedoconsultoria.com.br/diagnostico/?origem=site" class="btn-outline">Fazer o diagnóstico gratuito</a>
       <a href="#servicos" class="btn-secondary">Ver os serviços</a>
     </div>
+  </div>
+</section>
+
+<!-- MARCAS -->
+<section class="marcas" aria-label="Marcas que já trabalharam com a FM">
+  <div class="marcas-inner">
+    <p class="section-label">Marcas que já trabalharam com a FM</p>
+    <ul class="marcas-grid">
+      <li><img style="--h:70px" src="img/marcas/richard-salume.png" alt="Instituto Odontológico Richard Salume Jr." loading="lazy"></li>
+      <li><img style="--h:60px" src="img/marcas/delva-education.png" alt="Delva Education" loading="lazy"></li>
+      <li><img style="--h:76px" src="img/marcas/arcus.png" alt="Arcus Implant Center" loading="lazy"></li>
+      <li><img style="--h:62px" src="img/marcas/ifrc.png" alt="IFRC - Instituto Francisco Roberto Cosenza" loading="lazy"></li>
+      <li><img style="--h:44px" src="img/marcas/instituto-delva.png" alt="Instituto Delva Odontologia" loading="lazy"></li>
+      <li><img style="--h:38px" src="img/marcas/inclua-odonto.png" alt="Inclua Odonto" loading="lazy"></li>
+    </ul>
   </div>
 </section>
 
